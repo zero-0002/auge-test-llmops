@@ -10,6 +10,8 @@ from fastapi import FastAPI, Request, HTTPException
 from fastapi.responses import JSONResponse, StreamingResponse, Response
 from prometheus_client import Counter, Histogram, Gauge, generate_latest, CONTENT_TYPE_LATEST
 
+import utils.transport
+import utils.session
 API_KEY = os.getenv("API_KEY", "test-secret-key")
 VLLM_BASE_URL = os.getenv("VLLM_BASE_URL", "http://localhost:8000")
 
